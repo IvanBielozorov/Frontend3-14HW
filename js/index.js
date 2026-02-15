@@ -199,11 +199,30 @@ console.log(getUsersWithEyeColor(users, 'blue')); // [об'єкт Moore Hensley,
 
 // Task 3
 const getUsersWithGender = (users, gender) => {
-    const result = [];
-    result.push(users.filter(element => element.gender === gender));
-    return result.name;
+  return users.filter(element => element.gender === gender).map(user => user.name);
 };
 
-console.log(getUsersWithGender(users, 'male')); // [ 'Moore Hensley', 'Ross Vazquez', 'Carey Barr', 'Blackburn Dotson' ]
+console.log(getUsersWithGender(users, "male"));
+// [ 'Moore Hensley', 'Ross Vazquez', 'Carey Barr', 'Blackburn Dotson' ]
 
+
+// Task 4
+const getInactiveUsers = users => {
+  return users.filter(user => user.isActive === false);
+};
+
+console.log(getInactiveUsers(users)); // [об'єкт Moore Hensley, об'єкт Ross Vazquez, об'єкт Blackburn Dotson]
+
+
+
+// Task 5
+// Отримати користувача (не масив) по email (поле email, він унікальний).
+
+
+const getUserWithEmail = (users, email) => {
+  return users.find(user => user.email === email);
+};
+
+console.log(getUserWithEmail(users, 'shereeanthony@kog.com')); // {об'єкт користувача Sheree Anthony}
+console.log(getUserWithEmail(users, 'elmahead@omatom.com')); // {об'єкт користувача Elma Head}
 
